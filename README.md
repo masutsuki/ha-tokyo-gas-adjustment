@@ -29,23 +29,6 @@ Home Assistant 自定义集成，支持通过 HACS 自定义仓库安装。
 
 会核对PDF标题月份，避免把下个账期的公告提前用于当前账期。若1–9号首次安装、网页已提前公布下期价格，则从同一官网的历史公告目录查找当前账期的实际链接，再核对PDF月份；不猜测文件名。
 
-## 发布到你的GitHub仓库
-
-本包已经按以下地址填写维护者和仓库元数据：
-
-```text
-https://github.com/masutsuki/ha-tokyo-gas-adjustment
-```
-
-这份文件包不代表仓库已经创建或发布，需要先完成下列步骤：
-
-1. 登录 `masutsuki` 的GitHub账号，创建名为 `ha-tokyo-gas-adjustment` 的公开仓库。
-2. 在电脑上解压源码包。把里面的文件和文件夹上传到仓库根目录，包括 `hacs.json`、`README.md`、`LICENSE`、`custom_components`、`tests`、`scripts` 等。
-3. 不要只上传ZIP文件，也不要把整个解压外层目录再套在仓库根目录下。
-4. 提交后，确认仓库首页直接能看到 `hacs.json` 和 `custom_components`。无需创建Release也可以通过HACS自定义仓库安装，HACS会使用默认分支。
-
-如果选择其他仓库名称，要同步修改 `custom_components/tokyo_gas_adjustment/manifest.json` 中的 `documentation`、`issue_tracker`，并在HACS中使用真实仓库地址。
-
 ## 通过HACS安装
 
 要求：Home Assistant 2025.1或更新版本，HA可以连接东京Gas官网和Python依赖下载服务。
@@ -71,19 +54,6 @@ sensor.tokyo_gas_fuel_adjustment
 
 如果原来已经有同名实体，实际ID可能带后缀，以“开发者工具 → 状态”显示的为准。
 
-## 从前一版YAML安装包升级
-
-如果你此前已经安装过需要 `sensor: - platform: tokyo_gas_adjustment` 的1.x版：
-
-1. 先从 `configuration.yaml` 或被包含的 `sensors.yaml` 中删除旧的 `platform: tokyo_gas_adjustment` 条目；其他传感器保留。
-2. 禁用或删除旧的“每月10日抓取东京Gas单价”自动化。
-3. 通过HACS安装新版文件并重启，然后按上面的第5步添加集成。
-
-2.x版由集成内部定时，不再读取旧YAML平台配置。不会修改你的分时电量计量器或电费模板。
-
-## 不经过HACS的本地安装
-
-也可以把源码包中的 `custom_components/tokyo_gas_adjustment` 目录直接复制到HA配置目录的 `custom_components` 下，重启HA，再从“添加集成”界面添加。不要在 `configuration.yaml` 添加此集成。
 
 ## 查看结果和手动刷新
 
