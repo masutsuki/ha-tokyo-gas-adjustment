@@ -1,0 +1,13 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Tokyo Gas Adjustment",
+        "description": "Add the Tokyo-area A+B fuel adjustment price sensor. Updates automatically at 00:05 Asia/Tokyo on the 10th of each month. The January PDF applies to December 10 through January 9. PDF files are processed in memory only."
+      }
+    },
+    "abort": {
+      "already_configured": "This integration is already configured."
+    }
+  }
+}
